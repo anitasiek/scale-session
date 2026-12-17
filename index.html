@@ -77,8 +77,8 @@ a.book.lime{background:var(--lime);color:var(--maroon)}
 .tag.toptag{font-size:clamp(15px,2vw,22px);padding:9px 18px 8px;margin-bottom:24px}
 .tag.pick{font-size:clamp(28px,4.4vw,52px);padding:10px 26px 8px;margin-bottom:26px;line-height:1.1;box-shadow:0 10px 22px -14px rgba(60,10,10,.45)}
 .cal{background:#fff;border-radius:18px;border:1.5px solid var(--maroon);overflow:hidden;margin-top:22px}
-.calendly-inline-widget{min-width:320px;height:1100px!important;min-height:1100px}
-.calendly-inline-widget iframe{height:100%!important;min-height:1100px}
+.calendly-inline-widget{min-width:320px;height:720px}
+.calendly-inline-widget iframe{height:100%!important}
 .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
 .chip{background:#fff;color:var(--maroon);border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px;box-shadow:0 1px 0 rgba(116,6,5,.15)}
 
@@ -108,7 +108,7 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 footer a{color:var(--maroon)}
 
 @media(max-width:820px){.looms{grid-template-columns:1fr}}
-@media(max-width:600px){.truths{grid-template-columns:1fr}.part{grid-template-columns:1fr;gap:8px}.calendly-inline-widget{height:1250px!important;min-height:1250px}.calendly-inline-widget iframe{min-height:1250px}}
+@media(max-width:600px){.truths{grid-template-columns:1fr}.part{grid-template-columns:1fr;gap:8px}.calendly-inline-widget{height:1050px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.book{transition:none}}
 </style>
 </head>
@@ -138,7 +138,7 @@ footer a{color:var(--maroon)}
 
     </div>
     <div class="cal">
-      <div class="calendly-inline-widget" data-url="https://calendly.com/d/d4jk-86m-cbf/the-uplevel-scale-session?hide_gdpr_banner=1&primary_color=740605"></div>
+      <div class="calendly-inline-widget" data-resize="true" data-url="https://calendly.com/d/d4jk-86m-cbf/the-uplevel-scale-session?hide_gdpr_banner=1&primary_color=740605"></div>
     </div>
   </div>
 </section>
@@ -276,6 +276,14 @@ footer a{color:var(--maroon)}
 /* Pass UTM params from this page's URL through to Calendly so you can see which TOF activity a booking came from */
 (function(){var w=document.querySelector('.calendly-inline-widget');if(!w)return;var q=new URLSearchParams(location.search),u=new URL(w.dataset.url);
 ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(q.get(k))u.searchParams.set(k,q.get(k))});w.dataset.url=u.toString();})();
+</script>
+<script>
+/* Auto-fit the Calendly box to its content so visitors never have to scroll inside it */
+window.addEventListener('message',function(e){
+  if(!/calendly\.com$/.test((e.origin||'').replace(/^https?:\/\//,'').split(':')[0])||!e.data||e.data.event!=='calendly.page_height')return;
+  var h=parseInt(e.data.payload&&e.data.payload.height,10);if(!h||h<300)return;
+  document.querySelectorAll('.calendly-inline-widget').forEach(function(w){w.style.height=(h+10)+'px';});
+});
 </script>
 </body>
 </html>
